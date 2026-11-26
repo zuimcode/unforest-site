@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UnForest</title>
+<meta name="description" content="UnForest: jogo de educação ambiental para crianças e adolescentes. Baixe para Android.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a children's game launch, warm and playful
+   IDEA the page behaves like the game: a grey world you drag back into colour
+   PICTURE the game's forest scene, grey and coloured, split by a draggable handle
+   COLOUR deep forest ground, leaf green action, parchment band, stone grey for "no colour"
+   TYPE Lilita One (chunky like the logo) + Nunito
+   LAYOUT laptop: logo left, pitch and download right, the forest picture full width beneath; phone: logo, pitch, button, picture */
+:root{color-scheme:light;--mata:#163018;--mata2:#1f4221;--folha:#8cc43c;--folha2:#a9dc54;--pedra:#6b7075;--papel:#f1e2bf;--papel2:#e6d2a4;--tinta:#2c1d11;--marrom:#6b4f2a;--claro:#f4f7ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--mata);color:var(--claro);font:17px/1.55 "Nunito",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One","Nunito",sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(32px,4.4vw,50px)}
+h3{font-size:24px}
+p{margin:0}
+a{color:inherit}
+.in{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--mata) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid #ffffff14}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--mata);z-index:6}
+nav .in{display:flex;align-items:center;gap:22px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav img{height:40px;width:auto}
+nav .links{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto;font-weight:800;font-size:15px}
+nav .links a{text-decoration:none;opacity:.85}
+nav .links a:hover{opacity:1;color:var(--folha2)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:14px;background:var(--folha);color:#122611;font-family:"Lilita One",sans-serif;font-size:22px;text-decoration:none;border:3px solid #0d1f0c;box-shadow:0 5px 0 #0d1f0c;transition:transform .1s,box-shadow .1s,background .15s;cursor:pointer}
+.btn:hover{background:var(--folha2)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #0d1f0c}
+.btn:focus-visible{outline:3px solid var(--papel);outline-offset:3px}
+.btn svg{width:24px;height:24px}
+.btn.claro{background:transparent;color:var(--claro);border-color:#ffffff55;box-shadow:none;font-size:19px}
+.nota{font-size:14px;opacity:.75;margin-top:12px}
+.aviso{font-weight:800;color:var(--folha2);font-size:15px;margin-top:8px}
+.topo{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:center;padding-bottom:28px}
+.topo .logo{width:min(100%,520px);height:auto;filter:drop-shadow(0 10px 18px #0007)}
+.topo h1{font-size:clamp(38px,5.2vw,64px);max-width:13ch}
+.topo .sub{font-size:19px;max-width:34em;margin-top:14px;opacity:.92}
+.acoes{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px;align-items:center}
+@media(min-width:900px){.topo{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px}}
+.antes-depois{position:relative;max-width:1240px;margin-inline:auto;aspect-ratio:1100/614;max-height:68svh;width:100%;border-radius:22px;overflow:hidden;border:4px solid #0d1f0c;box-shadow:0 18px 40px #0008;touch-action:pan-y;user-select:none;cursor:ew-resize}
+.antes-depois img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.antes-depois .cor{clip-path:inset(0 0 0 var(--x,50%))}
+.alca{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:#fff}
+.alca::after{content:"";position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--folha) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23122611' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/26px no-repeat;border:3px solid #0d1f0c}
+.etq{position:absolute;bottom:14px;padding:6px 14px;border-radius:999px;font-weight:800;font-size:15px;background:#000a;color:#fff}
+.etq.e{left:14px}.etq.d{right:14px;background:var(--folha);color:#122611}
+.dica{text-align:center;font-weight:700;margin-top:14px;opacity:.8;font-size:15px}
+#ad-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cab{display:grid;gap:12px;margin-bottom:34px;max-width:46em}
+.cab p{font-size:18px;opacity:.9}
+.faixa{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.faixa>*{scroll-snap-align:start}
+@media(min-width:1000px){.faixa{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}}
+.bioma{background:var(--mata2);border-radius:18px;overflow:hidden;border:3px solid #0d1f0c;display:flex;flex-direction:column}
+.bioma img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.bioma div{padding:14px 16px 18px;display:grid;gap:6px}
+.bioma span{font-weight:800;color:var(--folha2);font-size:14px}
+.bioma p{font-size:16px}
+.herois{background:var(--mata2)}
+.herois .in{display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.herois .in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+.duo figure{margin:0;text-align:center}
+.duo img{width:100%;max-height:420px;object-fit:contain;filter:drop-shadow(0 12px 14px #0008)}
+.duo figcaption{font-family:"Lilita One",sans-serif;font-size:28px;margin-top:6px}
+.passos{display:grid;gap:14px;margin-top:22px;padding:0;list-style:none;counter-reset:p}
+.passos li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;font-size:17px}
+.passos li::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--folha);color:#122611;font-family:"Lilita One",sans-serif;font-size:22px}
+.passos b{display:block}
+.guardioes{background:var(--papel);color:var(--tinta)}
+.guardioes .cab p{opacity:1}
+.guardiao{background:#fff8e6;border:3px solid var(--marrom);border-radius:18px;padding:18px 16px 20px;display:grid;gap:8px;align-content:start}
+.guardiao .sprite{height:150px;display:grid;place-items:center;background:var(--papel2);border-radius:12px}
+.guardiao .sprite img{max-height:128px;max-width:90%;image-rendering:pixelated}
+.guardiao h3{color:var(--tinta)}
+.guardiao span{font-weight:800;color:var(--marrom);font-size:14px}
+.guardiao p{font-size:16px}
+.recursos{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.recurso{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;padding:20px;border-radius:18px;background:var(--mata2);border:1px solid #ffffff1a}
+.recurso svg{width:56px;height:56px}
+.recurso h3{font-size:22px;margin-bottom:6px}
+.recurso p{font-size:16px;opacity:.9}
+.final{background:linear-gradient(180deg,var(--mata),#0e2010);text-align:left}
+.final .in{display:grid;gap:26px;align-items:center}
+@media(min-width:900px){.final .in{grid-template-columns:minmax(0,1fr) auto}}
+.final img{width:min(100%,360px);height:auto}
+footer{padding:28px max(5vw,16px) calc(28px + env(safe-area-inset-bottom,0px));background:#0b180c;font-size:14px;opacity:.85}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:600px){nav .links{display:none}.btn{font-size:20px}.topo h1{max-width:none}.duo figcaption{font-size:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="in">
+    <a href="#topo" aria-label="UnForest, início"><img src="img/logo.png" alt="UnForest"></a>
+    <div class="links">
+      <a href="#biomas">Biomas</a>
+      <a href="#herois">Heróis</a>
+      <a href="#guardioes">Guardiões</a>
+      <a href="#jogo">O jogo</a>
+    </div>
+    <a class="btn baixar" href="#baixar" style="min-height:42px;padding:6px 16px;font-size:17px;box-shadow:0 3px 0 #0d1f0c">Baixar</a>
+  </div>
+</nav>
+
+<header class="band" id="topo">
+  <div class="in topo">
+    <img class="logo" src="img/logo.png" alt="UnForest">
+    <div>
+      <h1>Devolva as cores ao planeta</h1>
+      <p class="sub">Uma aventura de educação ambiental para crianças e adolescentes. Escolha seu herói, ganhe um guardião como companheiro e salve cinco biomas que perderam as cores.</p>
+      <div class="acoes" id="baixar">
+        <a class="btn baixar" href="#baixar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
+          Baixar para mobile
+        </a>
+        <a class="btn claro" href="#biomas">Conhecer o jogo</a>
+      </div>
+      <p class="nota">Grátis · versão 1.0 · Android (arquivo .apk)</p>
+      <p class="aviso" id="aviso" hidden>O download vai estar disponível aqui em breve.</p>
+    </div>
+  </div>
+  <div class="antes-depois" id="ad" style="--x:50%">
+    <img src="img/floresta-cinza.jpg" alt="A floresta sem cor, com árvores cortadas" style="filter:grayscale(1)">
+    <img class="cor" src="img/floresta-cor.jpg" alt="A mesma floresta colorida, com árvores novas">
+    <div class="alca" aria-hidden="true"></div>
+    <span class="etq e">Sem cor</span>
+    <span class="etq d">Salva por você</span>
+    <input id="ad-range" type="range" min="0" max="100" value="50" aria-label="Arraste para comparar a floresta antes e depois">
+  </div>
+  <p class="dica">Arraste a alça e veja a floresta ganhar cor, como no jogo.</p>
+</header>
+
+<section class="band" id="biomas">
+  <div class="in">
+    <div class="cab">
+      <h2>Cinco biomas, cinco missões</h2>
+      <p>Cada bioma chega em preto e branco. Cumpra a missão do guardião de lá e ele volta a ter cor. A ordem da viagem é escolhida para você, e a Cidade é sempre a última parada.</p>
+    </div>
+    <div class="faixa" id="lista-biomas"></div>
+  </div>
+</section>
+
+<section class="band herois" id="herois">
+  <div class="in">
+    <div class="duo">
+      <figure><img src="img/teco.png" alt="Teco"><figcaption>Teco</figcaption></figure>
+      <figure><img src="img/gaia.png" alt="Gaia"><figcaption>Gaia</figcaption></figure>
+    </div>
+    <div>
+      <h2>Escolha seu herói</h2>
+      <p style="font-size:18px;margin-top:14px;opacity:.92">Teco e Gaia são duas crianças curiosas que querem consertar o que aconteceu com o planeta. Antes da viagem, um Robô sábio conversa com você.</p>
+      <ol class="passos">
+        <li><span><b>Escolha Teco ou Gaia</b>Seu personagem fica salvo, e você continua de onde parou.</span></li>
+        <li><span><b>Converse com o Robô</b>Ele faz perguntas de sim ou não, como “Você gosta de dias ensolarados?”.</span></li>
+        <li><span><b>Ganhe um guardião</b>Pelas respostas, o Robô descobre seu bioma favorito e escolhe quem vai te acompanhar.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band guardioes" id="guardioes">
+  <div class="in">
+    <div class="cab">
+      <h2>Os guardiões</h2>
+      <p>Cada bioma tem um protetor antigo. Um deles viaja ao seu lado, dá dicas nas missões e comemora cada vitória.</p>
+    </div>
+    <div class="faixa" id="lista-guardioes"></div>
+  </div>
+</section>
+
+<section class="band" id="jogo">
+  <div class="in">
+    <div class="cab">
+      <h2>O que tem no jogo</h2>
+      <p>Missões curtas, um mapa para explorar e muita coisa para descobrir sobre a natureza.</p>
+    </div>
+    <div class="recursos" id="lista-recursos"></div>
+  </div>
+</section>
+
+<section class="band final">
+  <div class="in">
+    <div>
+      <h2>Pronto para salvar os biomas?</h2>
+      <p style="font-size:18px;margin-top:12px;opacity:.9">Baixe o UnForest e comece a aventura com Teco ou Gaia.</p>
+      <div class="acoes">
+        <a class="btn baixar" href="#baixar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
+          Baixar para mobile
+        </a>
+      </div>
+      <p class="nota">Grátis · versão 1.0 · Android (arquivo .apk)</p>
+    </div>
+    <img src="img/logo.png" alt="">
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <span>UnForest · um jogo de educação ambiental</span>
+    <span>Projeto acadêmico de Ciência da Computação · PUC Minas</span>
+  </div>
+</footer>
+
+<script>
+{
+  // Cole aqui o link público do APK release (ex.: GitHub Releases ou Google Drive)
+  const LINK_DOWNLOAD = "";
+
+  const biomas = [
+    ["gelo.jpg", "Gelo", "Mago Glacius", "Incline o celular para levar o filhote de urso-polar de volta para a família."],
+    ["deserto.jpg", "Deserto", "Malakor", "Leve água para o camelo com sede, desviando das pedras no caminho."],
+    ["floresta-cor.jpg", "Floresta", "Musgo Negro", "Plante uma árvore nova: semente, terra, água e a muda."],
+    ["praia.jpg", "Praia", "Barba de Alga", "Tire o lixo da areia e jogue tudo na lixeira."],
+    ["cidade.jpg", "Cidade", "Capitão Cobalto", "Troque os carros por bicicletas para o ar ficar limpo."]
+  ];
+  document.getElementById("lista-biomas").innerHTML = biomas.map(([img, nome, guardiao, missao]) =>
+    `<article class="bioma"><img src="img/${img}" alt="Bioma ${nome}" loading="lazy"><div><span>Guardião: ${guardiao}</span><h3>${nome}</h3><p>${missao}</p></div></article>`).join("");
+
+  const guardioes = [
+    ["glacius.png", "Mago Glacius", "Gelo", "Um mago calmo e sábio que protege os ursos-polares há séculos."],
+    ["malakor.png", "Malakor", "Deserto", "Solene como um rei antigo, cuida dos oásis e dos animais do deserto."],
+    ["musgo.png", "Musgo Negro", "Floresta", "Um alce gigante, com musgo nos chifres, que conhece cada árvore pelo nome."],
+    ["barba.png", "Barba de Alga", "Praia", "Pirata brincalhão do mar, com uma garra de caranguejo no lugar da mão."],
+    ["cobalto.png", "Capitão Cobalto", "Cidade", "Mestre de armadura que treina quem quer proteger a cidade."]
+  ];
+  document.getElementById("lista-guardioes").innerHTML = guardioes.map(([img, nome, bioma, texto]) =>
+    `<article class="guardiao"><div class="sprite"><img src="img/${img}" alt="${nome}"></div><span>${bioma}</span><h3>${nome}</h3><p>${texto}</p></article>`).join("");
+
+  const icone = (corpo) => `<svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#8cc43c"/><g fill="none" stroke="#122611" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">${corpo}</g></svg>`;
+  const recursos = [
+    [icone('<rect x="18" y="12" width="20" height="32" rx="4"/><path d="M25 39h6"/>'), "5 mini games", "Cada bioma tem um desafio diferente. No Gelo, você usa o sensor de movimento do celular."],
+    [icone('<path d="M17 20h22l-2 24H19z"/><path d="M14 20h28M24 15h8"/>'), "Lixo para recolher", "Garrafas, latas e sacolas estão espalhadas pelo mapa. Passe por cima para limpar."],
+    [icone('<circle cx="28" cy="28" r="15"/><path d="M24 23a4.5 4.5 0 1 1 6 4.2c-1.4.6-2 1.6-2 3M28 36v.5"/>'), "10 curiosidades", "Toque nos botões de interrogação e descubra fatos sobre ursos-polares, camelos, florestas e o mar."],
+    [icone('<path d="M28 12v32M28 12l12 7-12 7"/><path d="M16 44h24"/>'), "Seta guia", "Uma seta amarela aponta para o guardião e, depois da missão, para o portal do próximo bioma."],
+    [icone('<path d="M16 42V30M28 42V18M40 42V24"/>'), "Placar final", "No fim, veja quanto tempo levou cada missão, quanto do mapa explorou e quanto lixo recolheu."],
+    [icone('<path d="M18 14h20l4 4v24H14V18z"/><path d="M20 14v9h14v-9M20 42V31h16v11"/>'), "Progresso salvo", "Saiu do jogo? Ao voltar, seu herói, seu bioma e as missões feitas estão lá."]
+  ];
+  document.getElementById("lista-recursos").innerHTML = recursos.map(([svg, titulo, texto]) =>
+    `<article class="recurso">${svg}<div><h3>${titulo}</h3><p>${texto}</p></div></article>`).join("");
+
+  // Botões de download
+  const aviso = document.getElementById("aviso");
+  document.querySelectorAll(".baixar").forEach((a) => {
+    if (LINK_DOWNLOAD) {
+      a.href = LINK_DOWNLOAD;
+    } else {
+      a.addEventListener("click", () => { aviso.hidden = false; });
+    }
+  });
+
+  // Antes e depois: arrastar devolve a cor
+  const ad = document.getElementById("ad");
+  const range = document.getElementById("ad-range");
+  const mover = (v) => { ad.style.setProperty("--x", v + "%"); range.value = v; };
+  range.addEventListener("input", () => mover(range.value));
+  const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduzido) {
+    // Abre quase toda cinza e a cor entra uma vez, como quando a missão termina
+    let v = 92;
+    mover(v);
+    const passo = () => {
+      v -= 1.2;
+      if (v <= 35) { mover(35); return; }
+      mover(v.toFixed(1));
+      requestAnimationFrame(passo);
+    };
+    setTimeout(() => requestAnimationFrame(passo), 700);
+  }
+}
+</script>
+
+</body>
+</html>
